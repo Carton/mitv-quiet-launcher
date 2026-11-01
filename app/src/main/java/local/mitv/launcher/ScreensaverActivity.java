@@ -48,7 +48,7 @@ public final class ScreensaverActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         root = new FrameLayout(this); root.setBackgroundColor(Color.BLACK); setContentView(root);
         ambient = new Ambient(this); root.addView(ambient, new FrameLayout.LayoutParams(-1, -1));
-        photo = new ImageView(this); photo.setScaleType(ImageView.ScaleType.FIT_CENTER); photo.setAlpha(.72f);
+        photo = new ImageView(this); photo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         root.addView(photo, new FrameLayout.LayoutParams(-1, -1));
         clock = Ui.text(this, "", 38, 0xaaffffff); clock.setGravity(Gravity.CENTER); clock.setShadowLayer(3, 0, 1, Color.BLACK);
         root.addView(clock);
@@ -58,6 +58,8 @@ public final class ScreensaverActivity extends Activity {
         root.addView(hint, hintParams);
         if(!preview)handler.postDelayed(() -> hint.setVisibility(View.GONE), 5000);
         images = SaverImages.list(this);
+        // User photos draw fully on black; the built-in landscapes show only without photos.
+        ambient.setVisibility(images.isEmpty() ? View.VISIBLE : View.GONE);
         android.util.Log.i("QuietTVSaver", "started images=" + images.size()+" preview="+preview);
     }
 
@@ -79,7 +81,7 @@ public final class ScreensaverActivity extends Activity {
         final int token = ++generation;
         if(pending!=null)pending.cancel(false);
         if(preview)hint.setText(ScreensaverActivity.this.getString(R.string.left_right_change_photo)+(index+1)+"/"+count+ScreensaverActivity.this.getString(R.string.back_exit_preview));
-        ambient.scene = index % 3; ambient.invalidate();
+        if (images.isEmpty()) { ambient.scene = index % 3; ambient.invalidate(); }
         android.text.SpannableString time = new android.text.SpannableString(new SimpleDateFormat(ScreensaverActivity.this.getString(R.string.screensaver_clock_format), UiLocale.locale(this)).format(new Date()));
         time.setSpan(new android.text.style.RelativeSizeSpan(.45f),6,time.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         clock.setText(time);
