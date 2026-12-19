@@ -4,7 +4,7 @@
 
 菜单的资源 ID 数组集中在 `UiLabels`；导航、天气分类和存储错误仍使用独立于 Android 的策略／枚举。用户输入的 HDMI 名称、已安装应用名保留原文。`UiLocale` 只提供日期格式和少量英文排版判断，不查找或翻译字符串。
 
-新闻按语言版本（edition）区分来源：`NewsSources` 同时维护中文与英文两张源表，英文界面使用国外英文源（BBC News、卫报、MarketWatch、Phys.org＋ScienceDaily、GameSpot、The Verge Atom），缓存键带 `news_en_` 前缀；`DashboardRepository.parseFeed`、`ScienceNews`（ZH／EN 版本参数）与 `NewsReaderPolicy.address` 均按 `UiLocale.english` 选择白名单和解析路径。修改任一语言的来源时，同步检查另一语言的表、正文白名单、阅读器模板与 TLS 主机不被波及；两版的标签数固定为六个，英文第一个标签显示 Top News（对应中文“国内”）。
+新闻按语言版本（edition）区分来源：`NewsSources` 同时维护中文与英文两张源表，英文界面使用国外英文源（BBC News、卫报、CNBC、Phys.org＋ScienceDaily、GameSpot、The Verge Atom），缓存键带 `news_en_` 前缀；`DashboardRepository.parseFeed`、`ScienceNews`（ZH／EN 版本参数）与 `NewsReaderPolicy.address` 均按 `UiLocale.english` 选择白名单和解析路径。修改任一语言的来源时，同步检查另一语言的表、正文白名单、阅读器模板与 TLS 主机不被波及；两版的标签数固定为六个，英文第一个标签显示 Top News（对应中文“国内”）。应用内更新页同样只使用 `values` 与 `values-en` 资源，不在偏好中另存语言。
 
 传图页面分别放在 `res/raw/upload_page.html` 和 `res/raw-en/upload_page.html`。`UploadStrings` 读取 Android 所选资源，再将页面与消息枚举对应的文案交给纯 Java 接收器。修改页面时，两版的连接码自动填入、hashchange、POST 校验和文件限制必须一致。
 

@@ -23,7 +23,7 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for screenshot provenance a
 ## Everyday use
 
 - Move with the directional pad and open with OK; select the input preview to open the factory full-screen source (the tested firmware registers TvInputInfo only for HDMI3; HDMI1/2 go through the factory player entry).
-- Menu or the top-right rounded gear opens the settings grid; TV settings is the first tile. Back or Menu dismisses it; the bottom-right About tile shows the project name, version and source repository.
+- Menu or the top-right rounded gear opens the settings grid; TV settings is the first tile. Back or Menu dismisses it; the bottom-right About tile shows the version and source URL and offers “Check for updates”: it checks GitHub Releases, downloads and verifies the package name, version and signature, then opens the system installer for remote confirmation (normal apps cannot install silently).
 - “Launcher settings → Home settings → Choose home screen apps” picks the apps shown; “My apps” is always kept and lists installed apps. Hold a home app to enter move mode, use Left/Right repeatedly, then OK to save or Back to cancel. Leaving the desktop also cancels an unsaved move. Uncheck an app in the picker, or hold it in “My apps”, to remove its shortcut without uninstalling it.
 - “Home settings → Input names” names HDMI1/2/3 locally (up to 8 characters); holding a home HDMI entry also opens its editor. The sidebar keeps the port number below the name, and the preview title shows e.g. “Game console · HDMI1”. Leave the name empty or choose “Restore default” to use the port name. These labels do not change system input settings or automatically identify devices.
 - “Home settings → Appearance & content” opens a dedicated page with controls on the left and a local home mock preview on the right. Choose charcoal, navy or forest backgrounds; standard or larger news headlines, app and shortcut names; and white-outline or soft-fill home focus. Use the D-pad and OK to preview choices, then “Apply to home” to save. Back, Menu or Cancel discards unsaved changes. Defaults retain the original appearance; the preview does not request news, weather or video.
@@ -32,7 +32,7 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for screenshot provenance a
 - The interface follows the TV's system language: English uses English UI and English news publishers; Chinese and other languages use the Chinese default and its Chinese publishers. No separate launcher language setting is needed. App names and custom HDMI labels retain their original text, and each edition keeps its own news cache.
 - The bottom “Stock launcher” button pauses takeover and opens the stock launcher; explicitly reopening MiTV Quiet Launcher resumes the previous takeover state.
 - The weather bar shows Celsius, a short description and an icon, without the city; OK refreshes the weather and opens Xiaomi Weather; hold to choose a location, network locating or refresh now.
-- News has six categories (English UI: Top News, World, Finance, Science, Gaming, AI; Chinese UI: China, World, Finance, Tech, Games, AI), switched with Left/Right; headlines open summaries with paging. “Read article” in a summary opens a TV-friendly reader in the system WebView: scripts disabled, directional scrolling, adjustable text size, retry after network failures. Sources whose article pages are too heavy or bot-gated (BBC News, MarketWatch, Phys.org) show the feed summary without a reader button; the others use source summaries or extracted bodies.
+- News has six categories (English UI: Top News, World, Finance, Science, Gaming, AI; Chinese UI: China, World, Finance, Tech, Games, AI), switched with Left/Right; headlines open summaries with paging. “Read article” in a summary opens a TV-friendly reader in the system WebView: scripts disabled, directional scrolling, adjustable text size, retry after network failures. Sources whose article pages are too heavy, bot-gated or not adapted to the reader (BBC News, CNBC, Phys.org) show the feed summary without a reader button; the others use source summaries or extracted bodies.
 - Weather refreshes about every 15 minutes and the active news category every 10 minutes; stale weather shows “--” and failed news updates keep cached items marked. Science news keeps 7 days, other categories 48 hours.
 
 ## Home takeover
@@ -91,6 +91,10 @@ adb -s TV_SERIAL shell am start -W -n local.mitv.launcher/.MainActivity
 - The application ID `local.mitv.launcher` and the APK name `quiet-tv.apk` are fixed and unaffected by the project name.
 - An Android Studio Gradle project is included (AGP 7.4.2, Gradle 7.5+); the verified path remains the direct build above.
 
+### In-app update check
+
+“Check for updates” in the About dialog reads the fixed repository’s latest GitHub Releases page (no GitHub API, following only allowlisted HTTPS redirects), compares versions, and downloads `quiet-tv.apk`. After download it verifies the package name, versionCode/versionName and signature against the installed app before opening the system installer. Normal apps cannot install silently: confirm with the remote in the system dialog and allow installing unknown apps. Only an official Release signed with the same release key can update in place and keep settings and photos (a package signed with the throwaway key used when CI lacks `QUIET_TV_KEYSTORE` is rejected). The TV must be able to reach `github.com` and `release-assets.githubusercontent.com`.
+
 ## Recovery
 
 The bottom “Stock launcher” button returns to the stock launcher; full recovery and takeover revocation from a computer:
@@ -109,12 +113,12 @@ The default categories, sources and game filters reflect the author's personal r
 | --- | --- | --- |
 | Top News / China | CCTV News | BBC News RSS |
 | World | CCTV News | The Guardian world RSS |
-| Finance | Wallstreetcn live updates | MarketWatch Top Stories RSS |
+| Finance | Wallstreetcn live updates | CNBC Finance RSS |
 | Science / Tech | ScienceNet international research RSS + Science and Technology Daily, interleaved | Phys.org + ScienceDaily RSS, interleaved |
 | Games | GamerSky single-player news, filtered by title/summary keywords for PC-related content | GameSpot news feed |
 | AI | [AIHOT RSS](https://aihot.news/feed.xml) | The Verge AI feed (Atom, full text) |
 
-The English edition prefers the major international publishers (BBC, The Guardian, The Verge); on mainland-Chinese networks those three need a proxy (for example a transparent proxy on the TV network), while MarketWatch, Phys.org, ScienceDaily and GameSpot stay directly reachable. Each edition caches separately (`news_en_*` keys). The English reader shows The Guardian, ScienceDaily, GameSpot (feed text) and The Verge articles; BBC pages are too heavy for the TV reader, so those items show the feed summary only.
+The English edition prefers the major international publishers (BBC, The Guardian, The Verge); on mainland-Chinese networks those three need a proxy (for example a transparent proxy on the TV network), while CNBC, Phys.org, ScienceDaily and GameSpot stay directly reachable. Each edition caches separately (`news_en_*` keys). The English reader shows The Guardian, ScienceDaily, GameSpot (feed text) and The Verge articles; BBC pages are too heavy for the TV reader, so those items show the feed summary only.
 
 Changing sources currently requires editing the code; there is no TV interface for adding arbitrary RSS feeds yet. Main customization points:
 
@@ -129,7 +133,7 @@ Rebuild and reinstall after changes, and verify with `tools/check_dashboard.py -
 
 - Icons reuse MIT-licensed [Tabler Icons](https://github.com/tabler/tabler-icons) (weather) and [Lucide](https://github.com/lucide-icons/lucide) (settings); original SVGs, licenses and conversion scripts are kept.
 - Weather uses the Open-Meteo API with Open-Meteo / GeoNames location search; Android 6 lacks some newer CA roots, so public CAs are added for fixed weather/news hosts only, keeping chain and hostname validation.
-- News connects directly to CCTV, Wallstreetcn, ScienceNet, Science and Technology Daily, GamerSky and AIHOT on the Chinese edition, and to BBC News, The Guardian, MarketWatch, Phys.org, ScienceDaily, GameSpot and The Verge on the English edition; the category and reader interactions reference NewsNow and Read You without copying their code. News content is not covered by this project's source license.
+- News connects directly to CCTV, Wallstreetcn, ScienceNet, Science and Technology Daily, GamerSky and AIHOT on the Chinese edition, and to BBC News, The Guardian, CNBC, Phys.org, ScienceDaily, GameSpot and The Verge on the English edition; the category and reader interactions reference NewsNow and Read You without copying their code. News content is not covered by this project's source license.
 - The source code is under the [MIT License](LICENSE); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party and data boundaries.
 
 On-device check tools (ADB enabled on the TV):

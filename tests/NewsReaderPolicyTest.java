@@ -33,7 +33,8 @@ public final class NewsReaderPolicyTest {
         check(NewsReaderPolicy.address("https://www.theguardian.com/world/2026/oct/30/story", true) != null);
         check(NewsReaderPolicy.address("http://www.gamespot.com/articles/x/1100-654321/", true).startsWith("https://"));
         check(NewsReaderPolicy.address("https://www.theverge.com/ai-artificial-intelligence/1023188/pope-leo-disarm-ai", true) != null);
-        check(NewsReaderPolicy.address("https://www.marketwatch.com/story/earnings-24babdfc", true) != null);
+        check(NewsReaderPolicy.address("https://www.cnbc.com/2026/12/18/earnings-24babdfc.html", true) != null);
+        check(NewsSources.articleHost(2, "www.cnbc.com", true) && !NewsSources.articleHost(2, "www.marketwatch.com", true));
         check(NewsReaderPolicy.address("https://phys.org/news/2026-10-china.html", true) != null);
         check(NewsReaderPolicy.address("https://www.sciencedaily.com/releases/2026/10/261030002931.htm", true) != null);
         check(NewsReaderPolicy.address("https://www.bbc.co.uk.evil.example/a", true) == null);
@@ -43,7 +44,7 @@ public final class NewsReaderPolicyTest {
             && !NewsSources.articleHost(1, "www.theguardian.com", false));
         check(NewsSources.readerHost("www.theguardian.com", true) && NewsSources.readerHost("www.sciencedaily.com", true)
             && NewsSources.readerHost("www.gamespot.com", true) && NewsSources.readerHost("www.theverge.com", true));
-        check(!NewsSources.readerHost("www.bbc.co.uk", true) && !NewsSources.readerHost("www.marketwatch.com", true)
+        check(!NewsSources.readerHost("www.bbc.co.uk", true) && !NewsSources.readerHost("www.cnbc.com", true)
             && !NewsSources.readerHost("phys.org", true) && !NewsSources.readerHost("www.bbc.co.uk.attacker.test", true));
         check(NewsSources.readerHost("news.cctv.com", false) && NewsSources.readerHost("aihot.news", false));
         System.out.println("PASS: " + assertions + " news reader URL assertions");

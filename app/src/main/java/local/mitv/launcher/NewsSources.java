@@ -15,11 +15,11 @@ final class NewsSources {
     static final String[] SCIENCE_URLS = {URLS[3], "https://www.stdaily.com/web/gjxw/node_381.html"};
 
     /** English UI edition: major foreign publishers, chosen over reachability; BBC/The Guardian/The Verge need a proxy on Chinese networks. */
-    static final String[] EN_PUBLISHERS = {"BBC News", "The Guardian", "MarketWatch", "Phys.org · ScienceDaily", "GameSpot", "The Verge"};
+    static final String[] EN_PUBLISHERS = {"BBC News", "The Guardian", "CNBC", "Phys.org · ScienceDaily", "GameSpot", "The Verge"};
     static final String[] EN_URLS = {
         "https://feeds.bbci.co.uk/news/rss.xml",
         "https://www.theguardian.com/world/rss",
-        "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "https://www.cnbc.com/id/10000664/device/rss/rss.html",
         "",
         "https://www.gamespot.com/feeds/mashup/",
         "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
@@ -52,7 +52,7 @@ final class NewsSources {
         switch (index(category)) {
             case 0: return host.equalsIgnoreCase("www.bbc.co.uk") || host.equalsIgnoreCase("www.bbc.com");
             case 1: return host.equalsIgnoreCase("www.theguardian.com");
-            case 2: return host.equalsIgnoreCase("www.marketwatch.com");
+            case 2: return host.equalsIgnoreCase("www.cnbc.com");
             case 3: return host.equalsIgnoreCase("phys.org") || host.equalsIgnoreCase("www.sciencedaily.com");
             case 4: return host.equalsIgnoreCase("www.gamespot.com");
             case 5: return host.equalsIgnoreCase("www.theverge.com");

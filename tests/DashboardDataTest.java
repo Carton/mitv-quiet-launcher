@@ -113,7 +113,7 @@ public final class DashboardDataTest {
         check(games.get(0).publisher.equals("游民星空") && games.get(0).title.equals("Steam & 新作") && games.get(0).body.isEmpty());
         try { DashboardRepository.parseFeed(rss,4); throw new AssertionError("Old RSS cache accepted as game JSONP"); }
         catch (IllegalArgumentException expected) { assertions++; }
-        // English edition: BBC/Guardian/MarketWatch/GameSpot RSS, The Verge Atom; science pair unchanged.
+        // English edition: BBC/Guardian/CNBC/GameSpot RSS, The Verge Atom; science pair unchanged.
         StringBuilder enText = new StringBuilder(); for (int i = 0; i < 60; i++) enText.append("English dashboard story body for the TV reader. ");
         SimpleDateFormat isoDate = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ",Locale.US);
         isoDate.setTimeZone(TimeZone.getTimeZone("GMT"));
@@ -122,8 +122,8 @@ public final class DashboardDataTest {
             + "<pubDate>" + rssDate.format(new Date(now-60_000)) + "</pubDate><description>BBC summary</description></item>"
             + "<item><title>Guardian world report</title><link>https://www.theguardian.com/world/2026/oct/30-report</link>"
             + "<pubDate>" + rssDate.format(new Date(now-120_000)) + "</pubDate><description><![CDATA[<p>" + enText + "</p>]]></description></item>"
-            + "<item><title>MarketWatch earnings</title><link>https://www.marketwatch.com/story/earnings-24babdfc</link>"
-            + "<pubDate>" + rssDate.format(new Date(now-180_000)) + "</pubDate><description>MarketWatch summary</description></item>"
+            + "<item><title>CNBC earnings</title><link>https://www.cnbc.com/2026/12/18/earnings-24babdfc.html</link>"
+            + "<pubDate>" + rssDate.format(new Date(now-180_000)) + "</pubDate><description>CNBC summary</description></item>"
             + "<item><title>GameSpot guide</title><link>https://www.gamespot.com/articles/guide/1100-654321/</link>"
             + "<pubDate>" + rssDate.format(new Date(now-240_000)) + "</pubDate><description><![CDATA[<p>" + enText + "</p>]]></description></item>"
             + "<item><title>Attacker link</title><link>https://www.bbc.co.uk.attacker.test/2026/a.html</link>"
@@ -145,7 +145,7 @@ public final class DashboardDataTest {
         check(worldEn.size()==1 && worldEn.get(0).publisher.equals("The Guardian") && !worldEn.get(0).body.isEmpty());
         check(NewsSources.readerHost(new URL(worldEn.get(0).url).getHost(),true));
         List<DashboardRepository.Story> financeEn = DashboardRepository.parseFeed(enRss,2,true);
-        check(financeEn.size()==1 && financeEn.get(0).publisher.equals("MarketWatch"));
+        check(financeEn.size()==1 && financeEn.get(0).publisher.equals("CNBC"));
         List<DashboardRepository.Story> gameEn = DashboardRepository.parseFeed(enRss,4,true);
         check(gameEn.size()==1 && gameEn.get(0).publisher.equals("GameSpot") && !gameEn.get(0).body.isEmpty()
             && gameEn.get(0).brief.length()==361);

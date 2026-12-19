@@ -102,6 +102,8 @@ def main():
              ROOT / "tests/ScienceNewsTest.java",
              ROOT / "app/src/main/java/local/mitv/launcher/SettingsMenu.java",
              ROOT / "tests/SettingsMenuTest.java",
+             ROOT / "app/src/main/java/local/mitv/launcher/UpdatePolicy.java",
+             ROOT / "tests/UpdatePolicyTest.java",
              ROOT / "app/src/main/java/local/mitv/launcher/GameNews.java",
              ROOT / "app/src/main/java/local/mitv/launcher/RssFeed.java",
              ROOT / "app/src/main/java/local/mitv/launcher/ArticleHtml.java",
@@ -127,6 +129,7 @@ def main():
         run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.ScienceNewsTest"])
         run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.GameNewsTest"])
         run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.SettingsMenuTest"])
+        run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.UpdatePolicyTest"])
         run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.ArticleHtmlTest"])
         run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.SaverBrowserTest"])
         run([JDK / ("bin/java" + BIN), "-cp", target, "local.mitv.launcher.PhotoUploadServerTest"])

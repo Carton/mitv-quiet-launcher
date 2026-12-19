@@ -163,7 +163,7 @@
     <string name="open_accessibility_settings" formatted="false">"Open accessibility settings"</string>
     <string name="open_factory_home" formatted="false">"Open stock launcher"</string>
     <string name="open_location" formatted="false">", open location"</string>
-    <string name="open_meteo_https_open_meteo_com_location" formatted="false">"\n\nOpen-Meteo: https://open-meteo.com/\nLocation search: Open-Meteo / GeoNames (https://www.geonames.org/)\nData license: https://creativecommons.org/licenses/by/4.0/\nWeather icons: Tabler Icons · MIT\nSettings icons: Lucide · ISC / Feather MIT (https://lucide.dev/)\nUpload QR codes: Project Nayuki QR Code generator · MIT (https://www.nayuki.io/page/qr-code-generator-library)\nNetwork location: IPWhois (approximate IP location; can be changed manually)\nNews: BBC News, The Guardian, MarketWatch, Phys.org, ScienceDaily, GameSpot and The Verge. Content belongs to its respective owners and is not covered by the source-code license. Category navigation and feed interactions are inspired by NewsNow (MIT) and Read You (GPL-3.0); their app code is not included.\n\nWhen enabled, weather refreshes about every 15 minutes and news every 10 minutes. If a weather update fails or the data is more than an hour old, -- is shown. Select the weather panel to refresh it and open Xiaomi Weather. If a news update fails, recent stories remain visible and are marked as cached. Science stories are kept for 7 days, other categories for 48 hours. Science sources are interleaved and original publication times are retained.\n\n"</string>
+    <string name="open_meteo_https_open_meteo_com_location" formatted="false">"\n\nOpen-Meteo: https://open-meteo.com/\nLocation search: Open-Meteo / GeoNames (https://www.geonames.org/)\nData license: https://creativecommons.org/licenses/by/4.0/\nWeather icons: Tabler Icons · MIT\nSettings icons: Lucide · ISC / Feather MIT (https://lucide.dev/)\nUpload QR codes: Project Nayuki QR Code generator · MIT (https://www.nayuki.io/page/qr-code-generator-library)\nNetwork location: IPWhois (approximate IP location; can be changed manually)\nNews: BBC News, The Guardian, CNBC, Phys.org, ScienceDaily, GameSpot and The Verge. Content belongs to its respective owners and is not covered by the source-code license. Category navigation and feed interactions are inspired by NewsNow (MIT) and Read You (GPL-3.0); their app code is not included.\n\nWhen enabled, weather refreshes about every 15 minutes and news every 10 minutes. If a weather update fails or the data is more than an hour old, -- is shown. Select the weather panel to refresh it and open Xiaomi Weather. If a news update fails, recent stories remain visible and are marked as cached. Science stories are kept for 7 days, other categories for 48 hours. Science sources are interleaved and original publication times are retained.\n\n"</string>
     <string name="open_network_settings" formatted="false">", open network settings"</string>
     <string name="open_the_tv_s_casting_app" formatted="false">"Open the TV\'s casting app"</string>
     <string name="open_the_tv_s_native_settings" formatted="false">"Open the TV\'s system settings"</string>
@@ -301,7 +301,7 @@
     <string name="use_the_photo_picker_on_this_page" formatted="false">"Use the photo picker on this page"</string>
     <string name="view_data_sources_and_open_source_licenses" formatted="false">"View data sources and open-source licenses"</string>
     <string name="view_selection" formatted="false">"View selection"</string>
-    <string name="view_the_project_name_version_and_source" formatted="false">"View the project name, version and source URL"</string>
+    <string name="view_the_project_name_version_and_source" formatted="false">"View version, check for updates and source URL"</string>
     <string name="weather_location" formatted="false">"Weather location"</string>
     <string name="weather_open_meteo_cc_by_4_0" formatted="false">"Weather: Open-Meteo · CC BY 4.0; icons: Tabler Icons · MIT"</string>
     <string name="weather_settings" formatted="false">"Weather settings"</string>
@@ -311,5 +311,28 @@
     <string name="wi_fi_connected" formatted="false">"Wi-Fi connected, "</string>
     <string name="world" formatted="false">"World"</string>
     <string name="you_can_still_upload_photos_from_a" formatted="false">"You can still upload photos from a browser. Open Add photos again to request permission to read photos."</string>
+    <string name="check_for_updates" formatted="false">"Check for updates"</string>
+    <string name="update_current_version" formatted="false">"Current version %1$s"</string>
+    <string name="update_checking" formatted="false">"Checking for updates…"</string>
+    <string name="update_latest" formatted="false">"Up to date: %1$s"</string>
+    <string name="update_available" formatted="false">"New version available: %1$s"</string>
+    <string name="update_available_detail" formatted="false">"Current version %1$s. The download is verified for signature and version before the system installer opens; confirm installation with the remote."</string>
+    <string name="update_failed" formatted="false">"Update failed"</string>
+    <string name="update_network_failed" formatted="false">"Could not reach GitHub. Check the TV network and try again."</string>
+    <string name="update_no_release" formatted="false">"No published release was found."</string>
+    <string name="update_downloading" formatted="false">"Downloading %1$s… %2$d%%"</string>
+    <string name="update_downloading_unknown" formatted="false">"Downloading %1$s…"</string>
+    <string name="update_download_detail" formatted="false">"Keep the TV online. The system installer opens after the download finishes."</string>
+    <string name="update_download_failed" formatted="false">"Could not download the update. Check the network and try again."</string>
+    <string name="update_ready" formatted="false">"Downloaded: %1$s"</string>
+    <string name="update_ready_detail" formatted="false">"The package passed signature and version checks. Choose Install in the system dialog to upgrade in place; settings and photos are kept."</string>
+    <string name="update_install_now" formatted="false">"Install update"</string>
+    <string name="update_download_install" formatted="false">"Download and install"</string>
+    <string name="update_retry" formatted="false">"Check again"</string>
+    <string name="update_invalid_package" formatted="false">"The downloaded file is not a valid MiTV Quiet Launcher package."</string>
+    <string name="update_not_newer" formatted="false">"The downloaded package is not newer than the installed version."</string>
+    <string name="update_signature_mismatch" formatted="false">"The package signature does not match this installation and cannot update in place; verify that the same release key was used."</string>
+    <string name="update_tag_mismatch" formatted="false">"The package version does not match the release tag; installation cancelled."</string>
+    <string name="update_install_unavailable" formatted="false">"Could not open the system installer. Allow installing unknown apps in system settings and try again."</string>
     <string name="news_ai">AI</string>
 </resources>

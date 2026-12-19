@@ -394,7 +394,9 @@ public final class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle(MainActivity.this.getString(R.string.about))
             .setMessage(MainActivity.this.getString(R.string.mitv_quiet_launcher_version) + version
                 + MainActivity.this.getString(R.string.source_and_releases_https_github_com_carton))
-            .setPositiveButton(MainActivity.this.getString(R.string.close), null).show();
+            .setPositiveButton(MainActivity.this.getString(R.string.check_for_updates),
+                (dialog, which) -> startActivity(new Intent(MainActivity.this, UpdateActivity.class)))
+            .setNegativeButton(MainActivity.this.getString(R.string.close), null).show();
     }
 
     private void launchPackage(String pkg) {

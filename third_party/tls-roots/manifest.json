@@ -6,5 +6,9 @@
   "gts_root_r4": {
     "source": "https://pki.goog/repo/certs/gtsr4.pem",
     "certificate_sha256": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d"
+  },
+  "sectigo_public_server_auth_root_e46": {
+    "source": "http://crt.sectigo.com/SectigoPublicServerAuthenticationRootE46.crt",
+    "certificate_sha256": "c90f26f0fb1b4018b22227519b5ca2b53e2ca5b3be5cf18efe1bef47380c5383"
   }
 }

@@ -31,6 +31,7 @@
 | Home接管 | `LauncherPolicy`、`HomeBridgeService`、`ForegroundMonitor`、`DesktopLaunch`、`BootReceiver` |
 | 接管与恢复开关 | `RestoreReceiver`、`tools/enable_home.py`、`tools/restore_tv.ps1` |
 | 新闻／天气 | `DashboardPanel`、`DashboardRepository`、`NewsSources`、`ScienceNews`、`LegacyTls` |
+| 应用内更新 | `UpdateActivity`、`UpdateFileProvider`、`UpdatePolicy` |
 | 新闻阅读 | `NewsReaderActivity`、`ArticleHtml`、`NewsReaderPolicy` |
 | 屏保／图片 | `ScreensaverActivity`、`SaverLibraryActivity`、`SaverImages`、`PhotoUploadServer`、`UploadQrView` |
 
@@ -42,7 +43,8 @@
 - 原厂桌面快捷按钮先持久暂停接管，显式重开新桌面才恢复；不要破坏暂停、服务解绑、开机标志清理和前台计时。
 - 修改无障碍服务名单必须先读取、校验并备份，追加／删除本项目条目，保留其他服务并验证读回与真实绑定。失败或空输出不能当作“原来无服务”。
 - 保留严格HTTPS证书和主机名校验；额外公开根只用于固定主机，不用忽略SSL错误或任意跳转。
-- 科技类是科学网与科技日报两源组合，有版本化的独立响应缓存、7天有效期和来源交错；其他类别48小时。新源适配须同步正文白名单、模板与TLS主机范围，按链接／规范化标题去重，不将其称为语义去重。可用`tools/check_dashboard.py --serial TV_SERIAL --science`验证两家列表与正文。英文界面使用独立英文源（BBC News、卫报、MarketWatch、Phys.org＋ScienceDaily双源、GameSpot、The Verge Atom），BBC／卫报／Verge需代理访问，缓存键带`news_en_`前缀，中文源与缓存不受影响；英文源验证用同一脚本的`--english`标志，模拟器上可加`--proxy`并填其内置宿主机别名与宿主机代理端口。
+- 应用内更新只访问固定仓库的 GitHub Releases 最新页与 `quiet-tv.apk`，只允许 HTTPS 及受控重定向主机；下载后必须校验包名、versionCode／versionName 与签名一致才交给系统安装器，不尝试静默安装、不申请 Root 或绕过系统确认。签名不一致或非更新版本时明确失败并保留当前安装。
+- 科技类是科学网与科技日报两源组合，有版本化的独立响应缓存、7天有效期和来源交错；其他类别48小时。新源适配须同步正文白名单、模板与TLS主机范围，按链接／规范化标题去重，不将其称为语义去重。可用`tools/check_dashboard.py --serial TV_SERIAL --science`验证两家列表与正文。英文界面使用独立英文源（BBC News、卫报、CNBC Finance、Phys.org＋ScienceDaily双源、GameSpot、The Verge Atom），BBC／卫报／Verge需代理访问，缓存键带`news_en_`前缀，中文源与缓存不受影响；英文源验证用同一脚本的`--english`标志，模拟器上可加`--proxy`并填其内置宿主机别名与宿主机代理端口。
 - 图片导入只保存私有副本，移除不删原文件。上传接收器只在前台传图窗口内存活；离开页面立即关闭连接和监听。
 - 传图二维码在本机编码，使用本次接收器真实绑定的地址／端口，连接码放在URL片段。网页初次加载与hashchange都需自动填码；POST仍须校验连接码。二维码截图、解码链接、连接码和用户照片留在nor/，不得提交到公开文档。上传成功只更新计数，不覆盖整个二维码面板。
 - 本地屏保只在桌面前台且有焦点时计时；不打断其他应用、HDMI或设置。原厂广告屏保是独立、可恢复的固件设置，不能把标准Android屏保开关等同于它。

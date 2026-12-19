@@ -28,17 +28,21 @@ final class LegacyTls {
             || host.equals("www.gamersky.com") || host.equals("aihot.news")
             // English edition feeds; their roots already ship with most Android 6 builds.
             || host.equals("feeds.bbci.co.uk") || host.equals("www.theguardian.com")
-            || host.equals("feeds.content.dowjones.io") || host.equals("phys.org")
+            || host.equals("www.cnbc.com") || host.equals("phys.org")
             || host.equals("www.sciencedaily.com") || host.equals("www.gamespot.com")
-            || host.equals("www.theverge.com"))) return;
+            || host.equals("www.theverge.com")
+            // Official GitHub release check and asset redirects used by in-app updates.
+            || host.equals("github.com") || host.equals("release-assets.githubusercontent.com")
+            || host.equals("objects.githubusercontent.com"))) return;
         synchronized (LegacyTls.class) {
             if (sockets == null) {
                 try (InputStream isrg = resources.openRawResource(R.raw.isrg_root_x1);
                      InputStream google = resources.openRawResource(R.raw.gts_root_r4);
                      InputStream digicert = resources.openRawResource(R.raw.digicert_global_root_g3);
                      InputStream usertrust = resources.openRawResource(R.raw.usertrust_rsa_root);
-                     InputStream starfield = resources.openRawResource(R.raw.starfield_root_g2)) {
-                    sockets = factory(isrg, google, digicert, usertrust, starfield);
+                     InputStream starfield = resources.openRawResource(R.raw.starfield_root_g2);
+                     InputStream sectigo = resources.openRawResource(R.raw.sectigo_public_server_auth_root_e46)) {
+                    sockets = factory(isrg, google, digicert, usertrust, starfield, sectigo);
                 }
             }
             connection.setSSLSocketFactory(sockets);

@@ -23,7 +23,7 @@
 ## 使用
 
 - 方向键移动，确定打开；信号源预览区确定进入原厂全屏信号源（实测固件仅注册 HDMI3 的 TvInputInfo，HDMI1/2 走原厂播放器入口）。
-- 菜单键或右上角齿轮打开设置矩阵；电视设置在首项，返回／菜单键退出；右下角“关于”显示项目名、版本与源码地址。
+- 菜单键或右上角齿轮打开设置矩阵；电视设置在首项，返回／菜单键退出；右下角“关于”显示版本与源码地址，并可选择“检查更新”：检查 GitHub Releases，下载并校验包名、版本与签名后打开系统安装界面，由遥控器确认安装（普通应用不能静默安装）。
 - “桌面设置 → 首页配置 → 选择首页应用”勾选要显示的应用，“我的应用”始终保留，可查看本机已安装应用。长按首页应用直接进入移动模式，左右键连续调整，确定保存、返回取消；离开桌面也会取消未保存的排序。移除入口可在首页应用选择中取消勾选，或在“我的应用”中长按，均不卸载应用。
 - “首页配置 → 信号源名称”可给 HDMI1/2/3 手动命名（最多 8 个字符），也可长按首页对应 HDMI 入口修改。侧栏显示名称及端口号，预览标题显示如“游戏机 · HDMI1”；留空或“恢复默认”回到端口名。名称只保存在本桌面，不修改系统端口设置，也不代表自动识别设备。
 - “首页配置 → 外观与内容”打开独立配置页：左侧设置、右侧本地首页示意预览。背景色有炭灰、深海蓝、墨绿；新闻标题、应用与入口名称可选标准或大字，首页焦点可选白色描边或柔和底色。方向键选择，确定修改候选，选择“应用到首页”保存；返回、菜单键或“取消”均放弃未保存修改。默认保留原有外观，预览不请求新闻、天气或视频。
@@ -32,7 +32,7 @@
 - 界面跟随电视系统语言：系统选择英文时显示英文并使用英文新闻源，中文及其他语言保留中文界面与中文新闻源。无需在桌面重复设置语言；应用原名、自定义 HDMI 名称保留原文，两种语言的新闻缓存相互独立。
 - 底部“原厂桌面”按钮暂停接管并打开原厂；显式重开简净桌面后恢复此前开启的接管。
 - 天气栏显示摄氏度、简短描述和天气图标，不显示城市；确定刷新并打开小米天气，长按可选择位置、网络自动定位或立即刷新。
-- 新闻栏有国内、国际、财经、科技、游戏、AI 六个分类（英文界面显示 Top News、World、Finance、Science、Gaming、AI 并使用英文源），左右键切换并刷新；标题打开摘要，底部翻页。摘要中的“阅读”用系统 WebView 进入电视正文模式：关闭脚本、方向键滚动、可调字号，网络失败可重试；财经与 AI 快讯直接使用原站摘要。英文源中文章页过重或反爬的（BBC News、MarketWatch、Phys.org）只显示源摘要，不提供阅读按钮。
+- 新闻栏有国内、国际、财经、科技、游戏、AI 六个分类（英文界面显示 Top News、World、Finance、Science、Gaming、AI 并使用英文源），左右键切换并刷新；标题打开摘要，底部翻页。摘要中的“阅读”用系统 WebView 进入电视正文模式：关闭脚本、方向键滚动、可调字号，网络失败可重试；财经与 AI 快讯直接使用原站摘要。英文源中文章页过重、反爬或未适配阅读器的（BBC News、CNBC、Phys.org）只显示源摘要，不提供阅读按钮。
 - 天气约每 15 分钟、当前新闻分类约每 10 分钟刷新；天气失效显示“--”，新闻失效保留缓存并标记。科技新闻保留 7 天，其他 48 小时。
 
 ## Home 接管
@@ -91,6 +91,10 @@ adb -s TV_SERIAL shell am start -W -n local.mitv.launcher/.MainActivity
 - 包名 `local.mitv.launcher` 与 APK 文件名 `quiet-tv.apk` 固定，不随项目名变化，不影响现有安装和签名。
 - 另含 Android Studio Gradle 工程（AGP 7.4.2，需 Gradle 7.5+）；已验证的构建路径仍是上面的直接构建。
 
+### 应用内检查更新
+
+“关于”弹窗选择“检查更新”会读取固定仓库的 GitHub Releases 最新页（不使用 GitHub API，跟随受控 HTTPS 重定向），比较版本后下载 `quiet-tv.apk`；下载完成后校验包名、versionCode／versionName 和签名与当前安装一致，再打开系统安装界面。普通应用无法静默安装，需用遥控器在系统界面确认；设备需允许安装未知来源应用。只有使用同一发布密钥签名的正式 Release 才能覆盖升级并保留配置与照片（CI 未配置 `QUIET_TV_KEYSTORE` 时生成的一次性密钥包会被拒绝），电视需能访问 `github.com` 与 `release-assets.githubusercontent.com`。
+
 ## 恢复
 
 底部“原厂桌面”按钮直接回原厂；电脑端完整恢复并撤销接管：
@@ -109,12 +113,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/restore_tv.ps1 -Serial
 | --- | --- | --- |
 | 国内／Top News | 央视网 | BBC News RSS |
 | 国际 | 央视网 | 卫报 The Guardian world RSS |
-| 财经 | 华尔街见闻快讯 | MarketWatch Top Stories RSS |
+| 财经 | 华尔街见闻快讯 | CNBC Finance RSS |
 | 科技 | 科学网国际科研RSS＋科技日报国际科技／创新连线，交错展示 | Phys.org＋ScienceDaily RSS，交错展示 |
 | 游戏 | 游民星空单机资讯，按标题／摘要关键词过滤与PC游戏无关的内容 | GameSpot 新闻 RSS |
 | AI | [AIHOT RSS](https://aihot.news/feed.xml) | The Verge AI（Atom，含全文） |
 
-英文版优先选择国际主流媒体（BBC、卫报、The Verge）；这三家在大陆网络需要代理（例如电视所在网络的透明代理）才能访问，MarketWatch、Phys.org、ScienceDaily、GameSpot 仍可直连。英文版缓存使用独立键（`news_en_*`），英文阅读器支持卫报、ScienceDaily、GameSpot（直接用源内正文）与 The Verge 文章；BBC 文章页对电视阅读器过重，仅显示源摘要。
+英文版优先选择国际主流媒体（BBC、卫报、The Verge）；这三家在大陆网络需要代理（例如电视所在网络的透明代理）才能访问，CNBC、Phys.org、ScienceDaily、GameSpot 仍可直连。英文版缓存使用独立键（`news_en_*`），英文阅读器支持卫报、ScienceDaily、GameSpot（直接用源内正文）与 The Verge 文章；BBC 文章页对电视阅读器过重，仅显示源摘要。
 
 更换来源目前需要修改源码，还没有电视端任意添加 RSS 的设置界面。主要修改位置：
 
@@ -129,7 +133,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/restore_tv.ps1 -Serial
 
 - 图标复用 MIT 许可的 [Tabler Icons](https://github.com/tabler/tabler-icons)（天气）与 [Lucide](https://github.com/lucide-icons/lucide)（设置），保留原始 SVG、许可与转换脚本。
 - 天气使用 Open-Meteo API，位置搜索 Open-Meteo / GeoNames；Android 6 缺少部分较新的根证书，仅为固定天气／新闻主机补充公开 CA，保留证书链与主机名校验。
-- 新闻直连央视网、华尔街见闻、科学网、科技日报、游民星空和 AIHOT，英文界面直连 BBC News、卫报、MarketWatch、Phys.org、ScienceDaily、GameSpot 和 The Verge；分类与阅读交互参考 NewsNow、Read You，未复制其代码。新闻内容不属于本项目开源范围。
+- 新闻直连央视网、华尔街见闻、科学网、科技日报、游民星空和 AIHOT，英文界面直连 BBC News、卫报、CNBC、Phys.org、ScienceDaily、GameSpot 和 The Verge；分类与阅读交互参考 NewsNow、Read You，未复制其代码。新闻内容不属于本项目开源范围。
 - 源码采用 [MIT 许可证](LICENSE)，第三方与数据边界详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 实机检查工具（电视需开启 ADB）：
