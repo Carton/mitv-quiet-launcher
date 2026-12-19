@@ -33,6 +33,7 @@ public final class UpdateActivity extends Activity {
     private static final String TAG = "QuietTVUpdate";
     private static final int STATE_CHECKING = 0, STATE_LATEST = 1, STATE_AVAILABLE = 2,
         STATE_DOWNLOADING = 3, STATE_READY = 4, STATE_FAILED = 5;
+    private static final Object DOWNLOAD_LOCK = new Object();
 
     private final Handler handler = new Handler();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -270,13 +271,12 @@ public final class UpdateActivity extends Activity {
         render();
         worker.execute(() -> {
             File target = UpdateFileProvider.file(this);
-            File part = new File(target.getParentFile(), UpdatePolicy.ASSET_NAME + ".part");
+            File part = null;
             HttpURLConnection connection = null;
             try {
                 File directory = target.getParentFile();
                 if (directory == null || (!directory.isDirectory() && !directory.mkdirs())) throw new IOException("No update folder");
-                deleteQuietly(part);
-                deleteQuietly(target);
+                part = File.createTempFile("quiet-tv-update-", ".part", directory);
                 String address = UpdatePolicy.downloadUrl(tag);
                 int redirects = 0;
                 while (true) {
@@ -298,8 +298,7 @@ public final class UpdateActivity extends Activity {
                 long declared = connection.getContentLength();
                 if (declared > UpdatePolicy.MAX_APK_BYTES) throw new IOException("Update package too large");
                 long copied = 0, lastPost = 0;
-                int lastPercent = -1;
-                boolean first = true;
+                int lastPercent = -1, header = 0;
                 byte[] buffer = new byte[8192];
                 try (InputStream input = connection.getInputStream(); FileOutputStream output = new FileOutputStream(part)) {
                     int count;
@@ -307,9 +306,10 @@ public final class UpdateActivity extends Activity {
                         if (closed || Thread.currentThread().isInterrupted()) throw new IOException("Download cancelled");
                         copied += count;
                         if (copied > UpdatePolicy.MAX_APK_BYTES) throw new IOException("Update package too large");
-                        if (first) {
-                            first = false;
-                            if (count < 2 || buffer[0] != 'P' || buffer[1] != 'K') throw new IOException("Not an APK");
+                        for (int i = 0; i < count && header < 2; i++) {
+                            byte expected = header == 0 ? (byte)'P' : (byte)'K';
+                            if (buffer[i] != expected) throw new IOException("Not an APK");
+                            header++;
                         }
                         output.write(buffer, 0, count);
                         long now = System.currentTimeMillis();
@@ -332,10 +332,14 @@ public final class UpdateActivity extends Activity {
                             });
                         }
                     }
+                    if (header < 2) throw new IOException("Not an APK");
                 }
-                if (copied <= 0) throw new IOException("Empty update package");
-                deleteQuietly(target);
-                if (!part.renameTo(target)) throw new IOException("Could not store update package");
+                if (closed || Thread.currentThread().isInterrupted()) throw new IOException("Download cancelled");
+                synchronized (DOWNLOAD_LOCK) {
+                    if (closed || Thread.currentThread().isInterrupted()) throw new IOException("Download cancelled");
+                    deleteQuietly(target);
+                    if (!part.renameTo(target)) throw new IOException("Could not store update package");
+                }
                 deliver(token, () -> verifyDownload(token, target, tag));
             } catch (Exception error) {
                 deleteQuietly(part);
@@ -358,7 +362,7 @@ public final class UpdateActivity extends Activity {
                 throw new VerificationException(R.string.update_invalid_package);
             }
             if (archive.versionName == null || archive.versionCode <= installedCode
-                || !UpdatePolicy.isNewer(archive.versionName, installedVersion)) {
+                || !UpdatePolicy.isNewerArchive(archive.versionName, installedVersion)) {
                 throw new VerificationException(R.string.update_not_newer);
             }
             if (!archive.versionName.equals(tag.substring(1))) {

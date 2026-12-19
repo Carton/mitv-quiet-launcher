@@ -1,5 +1,13 @@
 # 实机验证记录
 
+## 2026-12-19 开发：英文财经换为 CNBC 与应用内检查更新
+
+英文财经由 MarketWatch Top Stories 改为 CNBC Finance RSS（`https://www.cnbc.com/id/10000664/device/rss/rss.html`）：原 MarketWatch 地址已不再提供可用条目；CNBC 电脑端实测返回 HTTP 200 XML、约 30 条，链接主机均为 `www.cnbc.com`，继续只显示源摘要、不提供阅读按钮。中文六类来源、缓存键和阅读策略不变，本文 2026-10-30 的记录保留为当时历史状态。
+
+应用内更新：“关于”弹窗新增“检查更新”，访问固定仓库 `releases/latest` 的 GitHub 重定向并解析版本标签（不使用 GitHub API），比较版本后从 Releases 下载固定 `quiet-tv.apk`，仅跟随受控 HTTPS 重定向（`github.com`、`release-assets.githubusercontent.com`、`objects.githubusercontent.com`）；下载完成后校验包名、versionCode／versionName、版本标签一致与签名相同，再通过只读非导出 ContentProvider 交给系统安装器。普通应用不能静默安装，覆盖升级需同一发布密钥签名的正式 Release（未配置 `QUIET_TV_KEYSTORE` 时 CI 生成的一次性密钥包会被拒绝）。TLS 新增 Sectigo Public Server Authentication Root E46（`github.com` 链）；CNBC 使用已捆绑的 DigiCert Global Root G3；`release-assets.githubusercontent.com` 当前链为 Let's Encrypt YR2 → ISRG Root YR（由已捆绑的 ISRG Root X1 跨签）。
+
+验证：1495 项 Java 断言通过（含 30 项更新策略断言，覆盖版本比较、重定向主机限制与 archive versionName 校验）、34 项电脑端 Python 测试、1917 项 API 23 成员引用检查、APK v1/v2/v3 验签通过；电脑端联网核验 `releases/latest` 重定向到 `v0.8.9`、`quiet-tv.apk` 下载返回 200、四个固定主机仅用随包根证书即可通过证书链校验、CNBC RSS 返回 200 XML。尚未在电视实机验收“检查更新→下载→签名校验→系统安装界面”完整流程，也未在 API 23 模拟器复核 CNBC 抓取；发布后需用同签名旧版覆盖升级复核。
+
 ## 2026-10-30 开发：英文界面改用国外英文新闻源并复核英文文案（未部署）
 
 英文系统语言下，六个新闻分类切换为独立的国外英文源：BBC News（Top News 标签，原 China）、卫报 The Guardian world（World）、MarketWatch Top Stories（Finance）、Phys.org＋ScienceDaily 双源交错（Science，与中文科技类同样 7 天有效期、版本化双源缓存、单源故障保留另一源）、GameSpot（Gaming）、The Verge AI（AI，Atom 格式含全文）。选源先按“无代理直连可达”筛出可用的国际源（BBC、卫报、Al Jazeera、Eurogamer 等直连不可达；CNBC、France 24、GameSpot、Phys.org 等可直连），应用户要求改为优先国际主流媒体：最终 BBC／卫报／Verge 三家需要电视网络提供代理，MarketWatch、Phys.org、ScienceDaily、GameSpot 仍可直连；无代理时这三类照常更新，其余标记失败稍后重试。中文界面来源、解析与缓存键完全不变；英文缓存使用独立 `news_en_*` 键。

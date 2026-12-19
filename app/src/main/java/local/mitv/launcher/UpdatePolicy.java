@@ -70,6 +70,16 @@ final class UpdatePolicy {
         return compareVersions(latestTag.substring(1), installedVersion) > 0;
     }
 
+    /** Compares a package archive's versionName (without a leading v) with the installed version. */
+    static boolean isNewerArchive(String archiveVersion, String installedVersion) {
+        if (archiveVersion == null || installedVersion == null) return false;
+        try {
+            return compareVersions(archiveVersion, installedVersion) > 0;
+        } catch (IllegalArgumentException error) {
+            return false;
+        }
+    }
+
     private static long[] version(String value) {
         if (value == null) throw new IllegalArgumentException("Missing version");
         String text = value.startsWith("v") ? value.substring(1) : value;

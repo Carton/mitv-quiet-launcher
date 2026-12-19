@@ -23,6 +23,9 @@ public final class UpdatePolicyTest {
         check(UpdatePolicy.compareVersions("1.0", "1.0.0") == 0 && UpdatePolicy.compareVersions("0.9.10", "0.9.9") > 0);
         check(UpdatePolicy.isNewer("v0.9.0", "0.8.9") && !UpdatePolicy.isNewer("v0.8.9", "0.8.9") && !UpdatePolicy.isNewer("v0.8.8", "0.8.9"));
         check(!UpdatePolicy.isNewer("0.9.0", "0.8.9"));
+        check(UpdatePolicy.isNewerArchive("0.8.10", "0.8.9") && UpdatePolicy.isNewerArchive("0.9.0", "0.8.9"));
+        check(!UpdatePolicy.isNewerArchive("0.8.9", "0.8.9") && !UpdatePolicy.isNewerArchive("0.8.8", "0.8.9"));
+        check(!UpdatePolicy.isNewerArchive("bad", "0.8.9") && !UpdatePolicy.isNewerArchive(null, "0.8.9"));
         try { UpdatePolicy.compareVersions("0.x.0", "1.0.0"); throw new AssertionError("Bad version accepted"); }
         catch (IllegalArgumentException expected) { assertions++; }
         check(UpdatePolicy.redirectTarget("https://release-assets.githubusercontent.com/github-production-release-asset/1?a=b") != null);
