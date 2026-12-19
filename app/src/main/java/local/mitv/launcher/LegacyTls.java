@@ -22,7 +22,7 @@ final class LegacyTls {
         String host = connection.getURL().getHost();
         // Extra trust applies only to these data service hosts, not arbitrary article links.
         if (!(host.equals("ipwho.is") || host.equals("api.open-meteo.com")
-            || host.equals("geocoding-api.open-meteo.com") || host.equals("api-one.wallstcn.com")
+            || host.equals("geocoding-api.open-meteo.com")
             || host.equals("www.sciencenet.cn") || host.equals("news.sciencenet.cn")
             || host.equals("www.stdaily.com") || host.equals("db2.gamersky.com")
             || host.equals("www.gamersky.com") || host.equals("aihot.news")

@@ -113,7 +113,7 @@ The default categories, sources and game filters reflect the author's personal r
 | --- | --- | --- |
 | Top News / China | CCTV News | BBC News RSS |
 | World | CCTV News | The Guardian world RSS |
-| Finance | Wallstreetcn live updates | CNBC Finance RSS |
+| Finance | China News Service finance RSS | CNBC Finance RSS |
 | Science / Tech | ScienceNet international research RSS + Science and Technology Daily, interleaved | Phys.org + ScienceDaily RSS, interleaved |
 | Games | GamerSky single-player news, filtered by title/summary keywords for PC-related content | GameSpot news feed |
 | AI | [AIHOT RSS](https://aihot.news/feed.xml) | The Verge AI feed (Atom, full text) |
@@ -133,7 +133,7 @@ Rebuild and reinstall after changes, and verify with `tools/check_dashboard.py -
 
 - Icons reuse MIT-licensed [Tabler Icons](https://github.com/tabler/tabler-icons) (weather) and [Lucide](https://github.com/lucide-icons/lucide) (settings); original SVGs, licenses and conversion scripts are kept.
 - Weather uses the Open-Meteo API with Open-Meteo / GeoNames location search; Android 6 lacks some newer CA roots, so public CAs are added for fixed weather/news hosts only, keeping chain and hostname validation.
-- News connects directly to CCTV, Wallstreetcn, ScienceNet, Science and Technology Daily, GamerSky and AIHOT on the Chinese edition, and to BBC News, The Guardian, CNBC, Phys.org, ScienceDaily, GameSpot and The Verge on the English edition; the category and reader interactions reference NewsNow and Read You without copying their code. News content is not covered by this project's source license.
+- News connects directly to CCTV, China News Service, ScienceNet, Science and Technology Daily, GamerSky and AIHOT on the Chinese edition, and to BBC News, The Guardian, CNBC, Phys.org, ScienceDaily, GameSpot and The Verge on the English edition; the category and reader interactions reference NewsNow and Read You without copying their code. News content is not covered by this project's source license.
 - The source code is under the [MIT License](LICENSE); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party and data boundaries.
 
 On-device check tools (ADB enabled on the TV):

@@ -1,5 +1,13 @@
 # 实机验证记录
 
+## 2026-12-19 开发：中文财经改用中新网 RSS（已部署电视验证，未打标签发布）
+
+中文界面财经原用的华尔街见闻接口 `https://api-one.wallstcn.com/apiv1/content/lives?channel=global-channel&limit=30` 已无 DNS 解析（NXDOMAIN），导致中文界面财经加载失败；英文界面 CNBC 来源不在本次改动范围。国内网络直连实测后，中文财经改用[中新网财经 RSS](https://www.chinanews.com.cn/rss/finance.xml)：HTTP 200 XML、30 条、时间持续更新（实测为当天 19:40 等条目），条目链接主机均为 `www.chinanews.com.cn`。同时探测的人民网财经 RSS 内容停在 2025-06，新浪滚动接口虽可达但需另写 JSON 解析，均未采用。
+
+改动：`NewsSources` 中文财经 URL、发布者（“中新网”）与正文/链接白名单改为 `www.chinanews.com.cn`；`DashboardRepository` 删除华尔街见闻快讯 JSON 分支，分类 2 走通用 RSS 解析（旧缓存为 JSON，解析抛错后被忽略并重新抓取）；`LegacyTls` 移除失效的 `api-one.wallstcn.com` 白名单。中新网证书链为 `*.chinanews.com` → GeoTrust G5 TLS CN RSA4096 SHA384 2022 CA1 → DigiCert TLS RSA4096 Root G5 → DigiCert Global Root CA；从电视拉取 158 个系统根证书（存 `nor/research/cn_finance/`）后 `openssl verify` 通过，无需追加随包根。阅读按钮沿用分类 2 的源内摘要模式，显示“阅读订阅内容”与 RSS 摘要。
+
+验证：纯 Java 测试全部通过（含阅读白名单 42 项、RSS/来源 36 项，合计 1498 项断言），34 项电脑端 Python 测试、1917 项 API 23 成员引用检查、APK v1/v2/v3 验签与公开内容审计通过。同签名 APK（0.8.11／versionCode 25）通过 `adb install -r` 覆盖电视 0.8.10：首页财经栏显示“中新网 · 12-19 19:40”条目，点击标签强制刷新日志 `QuietTVData: finance updated count=12 partial=false`；打开第二条显示“中新网 · 12月19日 19:37”摘要与“阅读订阅内容”，阅读页显示“来源：中新网 · 原站 RSS / 快讯，可能为节选”。本轮未创建标签、未发布 Release，电视测试包高于 GitHub 最新版 v0.8.10。
+
 ## 2026-12-19 开发：英文财经换为 CNBC 与应用内检查更新
 
 英文财经由 MarketWatch Top Stories 改为 CNBC Finance RSS（`https://www.cnbc.com/id/10000664/device/rss/rss.html`）：原 MarketWatch 地址已不再提供可用条目；CNBC 电脑端实测返回 HTTP 200 XML、约 30 条，链接主机均为 `www.cnbc.com`，继续只显示源摘要、不提供阅读按钮。中文六类来源、缓存键和阅读策略不变，本文 2026-10-30 的记录保留为当时历史状态。

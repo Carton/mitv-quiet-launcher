@@ -293,19 +293,7 @@ final class DashboardRepository {
             }
             return Collections.unmodifiableList(result);
         }
-        if (category == 2) {
-            JSONArray rows = new JSONObject(response).getJSONObject("data").getJSONArray("items");
-            for (int i = 0; i < rows.length(); i++) {
-                try {
-                    JSONObject row = rows.getJSONObject(i);
-                    String text = plain(row.optString("content_text"));
-                    String title = plain(row.optString("title"));
-                    if (title.isEmpty()) title = text;
-                    addStory(result, seen, category, title, text, row.getString("uri"), row.getLong("display_time") * 1000L,
-                        "<p>" + Html.escapeHtml(text).replace("\n", "</p><p>") + "</p>", now, false);
-                } catch (Exception ignored) { /* Individual malformed flash. */ }
-            }
-        } else if (category == 4) {
+        if (category == 4) {
             String value = response.trim();
             if (!value.startsWith("(") || !value.endsWith(");")) throw new IllegalArgumentException("Unexpected game response");
             JSONObject data = new JSONObject(value.substring(1,value.length()-2));

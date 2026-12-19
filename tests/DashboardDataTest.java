@@ -63,19 +63,24 @@ public final class DashboardDataTest {
         check(DashboardRepository.validCoordinates(-90, 180));
         String body = "这是一条用于验证解析的内容。";
         StringBuilder longer = new StringBuilder(); for (int i = 0; i < 60; i++) longer.append(body);
-        JSONObject flash = new JSONObject().put("title","财经 &amp; 快讯").put("content_text",longer.toString())
-            .put("uri","http://wallstreetcn.com/livenews/123").put("display_time",now/1000-30);
-        JSONObject invalidFlash = new JSONObject(flash.toString()).put("uri","https://wallstreetcn.com.attacker.test/123");
-        List<DashboardRepository.Story> finance = DashboardRepository.parseFeed(new JSONObject().put("data",new JSONObject()
-            .put("items",new JSONArray().put(flash).put(flash).put(invalidFlash))).toString(),2);
-        check(finance.size() == 1 && finance.get(0).publisher.equals("华尔街见闻"));
-        check(finance.get(0).title.equals("财经 & 快讯") && finance.get(0).url.startsWith("https://"));
-        check(finance.get(0).brief.length() == 361 && android.text.Html.fromHtml(finance.get(0).body).toString().contains(body));
         SimpleDateFormat rssDate = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss Z",Locale.US);
         rssDate.setTimeZone(TimeZone.getTimeZone("GMT"));
         String rssItem = "<item><title>科技 &amp; 中文</title><link>https://www.ithome.com/1/2/3.htm</link><pubDate>"
             + rssDate.format(new Date(now-30_000)) + "</pubDate><description><![CDATA[<img src='https://example.test/unused.png'><p>" + longer + "</p>]]></description></item>";
         String rss = "<rss><channel>" + rssItem + rssItem + rssItem.replace("www.ithome.com/1", "www.ithome.com.attacker.test/1") + "</channel></rss>";
+        // Chinese finance: China News Service finance RSS replaces the retired Wallstreetcn flash API.
+        String financeItem = "<item><title>财经 &amp; 快讯</title><link>https://www.chinanews.com.cn/cj/2026/12-19/10751722.shtml</link>"
+            + "<pubDate>" + rssDate.format(new Date(now-30_000)) + "</pubDate><description><![CDATA[<p>" + longer + "</p>]]></description></item>";
+        String financeRss = "<rss><channel>" + financeItem + financeItem
+            + financeItem.replace("www.chinanews.com.cn/cj", "www.chinanews.com.cn.attacker.test/cj") + "</channel></rss>";
+        List<DashboardRepository.Story> finance = DashboardRepository.parseFeed(financeRss, 2);
+        check(finance.size() == 1 && finance.get(0).publisher.equals("中新网"));
+        check(finance.get(0).title.equals("财经 & 快讯") && finance.get(0).url.startsWith("https://www.chinanews.com.cn/"));
+        check(finance.get(0).brief.length() == 361 && android.text.Html.fromHtml(finance.get(0).body).toString().contains(body));
+        check(DashboardRepository.parseFeed(rss, 2).isEmpty());
+        try { DashboardRepository.parseFeed(new JSONObject().put("data",new JSONObject().put("items",new JSONArray())).toString(), 2);
+            throw new AssertionError("Old Wallstreetcn JSON cache accepted"); }
+        catch (org.xml.sax.SAXException expected) { assertions++; }
         String science=rss.replace("https://www.ithome.com/1/2/3.htm","http://news.sciencenet.cn/htmlnews/test.shtm");
         SimpleDateFormat scienceDate=new SimpleDateFormat("yyyy-MM-dd HH:mm:ss",Locale.ROOT);
         scienceDate.setTimeZone(TimeZone.getTimeZone("Asia/Shanghai"));

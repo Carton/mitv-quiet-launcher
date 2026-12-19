@@ -52,7 +52,7 @@ Copyright (c) 2020-2024 Paweł Kuna。完整许可见 [LICENSE](third_party/tabl
 
 ## 新闻来源（0.8.1 更新）
 
-- 财经：[华尔街见闻](https://wallstreetcn.com/)公开快讯，直连 `api-one.wallstcn.com/apiv1/content/lives?channel=global-channel&limit=30`，使用发布时间、标题、正文摘要及原站链接。
+- 财经：[中新网财经新闻](https://www.chinanews.com.cn/)官方 RSS，直连 `https://www.chinanews.com.cn/rss/finance.xml`，使用发布时间、标题、摘要及原站链接。该站证书链由 Android 6 系统自带的 DigiCert Global Root CA 信任，无需额外公共根。0.8.10 及以前使用的华尔街见闻 `api-one.wallstcn.com` 已解析失效，因此替换。
 - 科技：[科学网官方RSS说明](https://www.sciencenet.cn/RSS.aspx)中的国际科研报道（`https://www.sciencenet.cn/xml/news-0.aspx?di=7`），组合[科技日报国际科技频道](https://www.stdaily.com/web/gjxw/node_381.html)中有真实发布时间的国际科技与创新连线卡片。两家交错展示，按URL与规范化标题去重，保留最近7天；不是对IT资讯做关键词改名，也不保证识别不同标题的同一事件。保留每篇的来源与时间，打开时提取科学网`content1`或科技日报`content`正文，不执行原站脚本。单源故障保留另一源，必要时使用仍有效的该源缓存并标记。旧IT之家缓存与链接白名单已经移除。
 - 游戏：[游民星空单机资讯](https://www.gamersky.com/pcgame/)，直接访问原站`db2.gamersky.com/LabelJsonpAjax.aspx`的node129列表。只解码JSONP包装内JSON和HTML文本，不执行脚本。对标题／摘要筛选，保留PC／Steam／模拟器关联和单机新作内容，过滤明显手游、电竞、主播直播及没有PC关联的主机动态；这不是完整的游戏平台识别器。点击阅读时提取游民原站`Mid2L_con`或`MidLcon`正文。
 - AI：[AIHOT RSS](https://aihot.news/feed.xml)，用户指定的AI动态聚合源。使用其中文标题、聚合摘要、日期和`aihot.news/items/`链接。摘要和阅读保留AIHOT署名，删掉转成不可点击文字的“阅读原文／via AIHOT”链接尾注，不自动跳转社交网站；订阅内容不等于上游完整原文。
@@ -77,4 +77,4 @@ RSS 由 Android 自带 SAX XML 解析器读取，不执行脚本，不允许 DTD
 
 没有信任任意证书、修改全局信任库或替换主机名校验。已在电视 API 23 上验证三个服务的有效证书通过，自签名、主机名不匹配和已过期证书均被拒绝。
 
-额外公开根证书限定用于固定数据主机：中文新闻`api-one.wallstcn.com`、`www.sciencenet.cn`、`news.sciencenet.cn`、`www.stdaily.com`、`db2.gamersky.com`、`www.gamersky.com`、`aihot.news`；英文新闻`feeds.bbci.co.uk`、`www.theguardian.com`、`www.cnbc.com`、`phys.org`、`www.sciencedaily.com`、`www.gamespot.com`、`www.theverge.com`；天气与位置服务；应用内更新检查`github.com`、`release-assets.githubusercontent.com`、`objects.githubusercontent.com`。保留默认主机名校验；已移除旧机核／量子位／IT之家主机。WebView的证书错误仍会取消，不使用`SslErrorHandler.proceed()`。科学网、科技日报列表与正文已于2026-10-25通过电视Android 6实际联网验证。
+额外公开根证书限定用于固定数据主机：中文新闻`www.sciencenet.cn`、`news.sciencenet.cn`、`www.stdaily.com`、`db2.gamersky.com`、`www.gamersky.com`、`aihot.news`；英文新闻`feeds.bbci.co.uk`、`www.theguardian.com`、`www.cnbc.com`、`phys.org`、`www.sciencedaily.com`、`www.gamespot.com`、`www.theverge.com`；天气与位置服务；应用内更新检查`github.com`、`release-assets.githubusercontent.com`、`objects.githubusercontent.com`。保留默认主机名校验；已移除旧机核／量子位／IT之家主机。WebView的证书错误仍会取消，不使用`SslErrorHandler.proceed()`。科学网、科技日报列表与正文已于2026-10-25通过电视Android 6实际联网验证。

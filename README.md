@@ -113,7 +113,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/restore_tv.ps1 -Serial
 | --- | --- | --- |
 | 国内／Top News | 央视网 | BBC News RSS |
 | 国际 | 央视网 | 卫报 The Guardian world RSS |
-| 财经 | 华尔街见闻快讯 | CNBC Finance RSS |
+| 财经 | 中新网财经 RSS | CNBC Finance RSS |
 | 科技 | 科学网国际科研RSS＋科技日报国际科技／创新连线，交错展示 | Phys.org＋ScienceDaily RSS，交错展示 |
 | 游戏 | 游民星空单机资讯，按标题／摘要关键词过滤与PC游戏无关的内容 | GameSpot 新闻 RSS |
 | AI | [AIHOT RSS](https://aihot.news/feed.xml) | The Verge AI（Atom，含全文） |
@@ -133,7 +133,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/restore_tv.ps1 -Serial
 
 - 图标复用 MIT 许可的 [Tabler Icons](https://github.com/tabler/tabler-icons)（天气）与 [Lucide](https://github.com/lucide-icons/lucide)（设置），保留原始 SVG、许可与转换脚本。
 - 天气使用 Open-Meteo API，位置搜索 Open-Meteo / GeoNames；Android 6 缺少部分较新的根证书，仅为固定天气／新闻主机补充公开 CA，保留证书链与主机名校验。
-- 新闻直连央视网、华尔街见闻、科学网、科技日报、游民星空和 AIHOT，英文界面直连 BBC News、卫报、CNBC、Phys.org、ScienceDaily、GameSpot 和 The Verge；分类与阅读交互参考 NewsNow、Read You，未复制其代码。新闻内容不属于本项目开源范围。
+- 新闻直连央视网、中新网、科学网、科技日报、游民星空和 AIHOT，英文界面直连 BBC News、卫报、CNBC、Phys.org、ScienceDaily、GameSpot 和 The Verge；分类与阅读交互参考 NewsNow、Read You，未复制其代码。新闻内容不属于本项目开源范围。
 - 源码采用 [MIT 许可证](LICENSE)，第三方与数据边界详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 实机检查工具（电视需开启 ADB）：

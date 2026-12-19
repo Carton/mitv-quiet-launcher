@@ -7,8 +7,8 @@ android {
         applicationId 'local.mitv.launcher'
         minSdk 23
         targetSdk 23
-        versionCode 24
-        versionName '0.8.10'
+        versionCode 25
+        versionName '0.8.11'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

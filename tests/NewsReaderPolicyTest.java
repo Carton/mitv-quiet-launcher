@@ -22,7 +22,10 @@ public final class NewsReaderPolicyTest {
         check(NewsReaderPolicy.address("https://www.stdaily.com.attacker.test/") == null);
         check(NewsReaderPolicy.address("http://aihot.news/items/example").startsWith("https://"));
         check(NewsReaderPolicy.address("https://www.gamersky.com/news/202610/123.shtml") != null);
-        check(NewsReaderPolicy.address("https://wallstreetcn.com/livenews/123") != null);
+        check(NewsReaderPolicy.address("https://www.chinanews.com.cn/cj/2026/12-19/10751722.shtml") != null);
+        check(NewsReaderPolicy.address("http://www.chinanews.com.cn/cj/2026/12-19/10751722.shtml").startsWith("https://"));
+        check(NewsReaderPolicy.address("https://www.chinanews.com.cn.attacker.test/cj/1.shtml") == null);
+        check(NewsReaderPolicy.address("https://wallstreetcn.com/livenews/123") == null);
         check(NewsReaderPolicy.address("https://aihot.news.attacker.test/") == null);
         check(NewsReaderPolicy.address("https://www.gamersky.com:443/news/123") == null);
         check(NewsReaderPolicy.address("https://www.gcores.com/articles/123") == null);
